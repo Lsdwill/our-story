@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sshpass -p MM8s4FcDzwWv8 ssh -p 13608 -o StrictHostKeyChecking=accept-new root@24.233.2.106 ' *)",
+      "Bash(ssh -p 13608 -o BatchMode=yes -o ConnectTimeout=10 root@24.233.2.106 \"echo 'SSH免密登录成功 ✓' && hostname && uptime\")"
+    ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://transfer.mathai.tech/antigravity",
+    "ANTHROPIC_AUTH_TOKEN": "sk-56465b5cee8e4bfb7e48ff5c47ea50eca17bafd8bd77230f223089f52b296db1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0"
+  }
+}

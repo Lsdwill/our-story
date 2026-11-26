@@ -1,0 +1,3 @@
+display_name: Our Story WebP Assets
+short_description: Compress project images to WebP first.
+default_prompt: Use this skill when adding or changing photos in the our-story project so every image is compressed to WebP before being referenced.

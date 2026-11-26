@@ -12,90 +12,173 @@ export type Trip = {
   story: string;
 };
 
+const ossPhoto = (name: string) => `/photos/optimized/oss/${name}-1000.webp`;
+const chongqingPhoto = (name: string) => `/photos/optimized/chongqing/${name}-1000.webp`;
+const xichangPhoto = (name: string) => `/photos/optimized/xichang/${name}-1000.webp`;
+const changsaPhoto = (name: string) => `/photos/optimized/changsa/${name}-1000.webp`;
+const leshanPhoto = (name: string) => `/photos/optimized/leshan/${name}-1000.webp`;
+const chongqingCutoutPhoto = "/photos/optimized/chongqing/DSC_4241-background-removed-900.webp";
+const chongqingTransitionPhoto = "/photos/optimized/chongqing/chatgpt-transition-900.webp";
+const xichangTimelinePhoto = "/photos/optimized/xichang/xichang-timeline-900.webp";
+const xichangTransitionPhoto = "/photos/optimized/xichang/xichang-transition-900.webp";
+const changsaTimelinePhoto = "/photos/optimized/changsa/DSC_6587-back-900.webp";
+const changsaTransitionPhoto = "/photos/optimized/changsa/changsha-transition-900.webp";
+const leshanTimelinePhoto = "/photos/optimized/leshan/leshan-timeline-900.webp";
+const leshanTransitionPhoto = "/photos/optimized/leshan/leshan-transition-900.webp";
+
+export const beihaiDiagonalPhotos = {
+  bottomLeft: ossPhoto("IMG20231005065015"),
+  topRight: ossPhoto("DSC_6402")
+};
+
 export const trips: Trip[] = [
   {
     slug: "beihai",
     title: "北海吹过的风",
     location: "北海",
     date: "2023.10",
-    cover: "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231003142712.jpg",
-    heroImage: "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG_20231002_115401.jpg",
-    timelineImage: "/photos/couple-cutout.png",
-    transitionImage: "/photos/beihai/cartoon_we.png",
+    cover: ossPhoto("IMG20231003142712"),
+    heroImage: ossPhoto("IMG_20231002_115401"),
+    timelineImage: "/photos/optimized/couple-cutout-900.webp",
+    transitionImage: "/photos/optimized/beihai/cartoon-we-900.webp",
     photos: [
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231003142712.jpg",
+      ossPhoto("IMG20231003142712"),
       "/photos/beihai/ship_move.mp4",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_7477.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231003135752.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6731.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6650.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG_20231002_115401.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231003142853.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231001151051.jpg",
+      ossPhoto("DSC_7477"),
+      ossPhoto("IMG20231003135752"),
+      ossPhoto("DSC_6731"),
+      ossPhoto("DSC_6650"),
+      ossPhoto("IMG_20231002_115401"),
+      ossPhoto("IMG20231003142853"),
+      ossPhoto("IMG20231001151051"),
       "/photos/beihai/airbus_fly.mp4",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231005065015.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6616.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG_20231004_195841.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG_20231004_204824.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6917.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6902.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6402.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6756.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_7485.JPG",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG_20231004_111919.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231006111346.jpg",
-      "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231003131905.jpg"
+      beihaiDiagonalPhotos.bottomLeft,
+      ossPhoto("DSC_6616"),
+      ossPhoto("IMG_20231004_195841"),
+      ossPhoto("IMG_20231004_204824"),
+      ossPhoto("DSC_6917"),
+      ossPhoto("DSC_6902"),
+      beihaiDiagonalPhotos.topRight,
+      ossPhoto("DSC_6756"),
+      ossPhoto("DSC_7485"),
+      ossPhoto("IMG_20231004_111919"),
+      ossPhoto("IMG20231006111346"),
+      ossPhoto("IMG20231003131905")
     ],
     summary: "海边的风很亮，我们把这一刻留在了镜头里。",
     story:
       "这张合照像一枚被海风吹亮的书签，夹在我们一起去北海的那一页。后来再看见它，还是会想起阳光、海边、还有那天并肩站在一起的心情。"
   },
   {
-    slug: "hangzhou",
-    title: "西湖边的慢下午",
-    location: "杭州",
-    date: "2024.04",
-    cover: "/photos/hangzhou/cover.jpg",
+    slug: "chongqing",
+    title: "山城夜色里的我们",
+    location: "重庆",
+    date: "2024.05",
+    cover: chongqingPhoto("DSC_5805"),
+    heroImage: chongqingPhoto("DSC_5805"),
+    timelineImage: chongqingCutoutPhoto,
+    transitionImage: chongqingTransitionPhoto,
     photos: [
-      "/photos/hangzhou/01.jpg",
-      "/photos/hangzhou/02.jpg",
-      "/photos/hangzhou/03.jpg",
-      "/photos/hangzhou/04.jpg"
+      chongqingPhoto("DSC_4199"),
+      chongqingPhoto("DSC_4241"),
+      chongqingPhoto("DSC_4303"),
+      chongqingPhoto("DSC_4420"),
+      chongqingPhoto("DSC_4948"),
+      chongqingPhoto("DSC_5805"),
+      chongqingPhoto("DSC_5900"),
+      chongqingPhoto("DSC_5954"),
+      chongqingPhoto("DSC_6313"),
+      chongqingPhoto("DSC_6317"),
+      chongqingPhoto("DSC_6369"),
+      chongqingPhoto("DSC_7325"),
+      chongqingPhoto("DSC_7328"),
+      chongqingPhoto("DSC_7331")
     ],
-    summary: "风从湖面吹过来，我们把时间走得很慢。",
+    summary: "把拍立得、江风和山城的灯，装进五月的夜里。",
     story:
-      "那天没有特别赶路，只是沿着湖边走走停停。树影、晚风、便利店的热饮，还有你回头笑的那一秒，都被悄悄放进了这一天。"
+      "重庆像一座会慢慢亮起来的城市。白天的路有坡度，夜晚的灯有层次，我们在热闹的街边走走停停，把合照摊在桌上看了又看。那些小小的拍立得像一串温柔的坐标，提醒我们那几天真的一起经过了雾气、江风、楼梯和晚风，也把彼此留在了这座山城的光里。"
   },
   {
-    slug: "shanghai",
-    title: "灯光亮起的时候",
-    location: "上海",
-    date: "2024.08",
-    cover: "/photos/shanghai/cover.jpg",
+    slug: "xichang",
+    title: "西昌夜色里的楼阁",
+    location: "西昌",
+    date: "2024.06",
+    cover: xichangPhoto("DSC_0843"),
+    heroImage: xichangPhoto("DSC_0843"),
+    timelineImage: xichangTimelinePhoto,
+    transitionImage: xichangTransitionPhoto,
     photos: [
-      "/photos/shanghai/01.jpg",
-      "/photos/shanghai/02.jpg",
-      "/photos/shanghai/03.jpg",
-      "/photos/shanghai/04.jpg"
+      xichangPhoto("DSC_0635"),
+      xichangPhoto("DSC_0642"),
+      xichangPhoto("DSC_0843"),
+      xichangPhoto("DSC_1026"),
+      xichangPhoto("DSC_3858"),
+      xichangPhoto("DSC_3892"),
+      xichangPhoto("DSC_4047"),
+      xichangPhoto("DSC_4127"),
+      xichangPhoto("IMG_5786"),
+      xichangPhoto("IMG_5793"),
+      xichangPhoto("IMG_5798"),
+      xichangPhoto("IMG_5802"),
+      xichangPhoto("IMG_5824")
     ],
-    summary: "在人潮和夜色里，我们拥有自己的小小宇宙。",
+    summary: "把夜色、楼阁和晚风，留在六月的西昌。",
     story:
-      "城市很亮，也很忙，可我们在路口等红灯、在街边分一份甜品的时候，世界像是轻轻安静下来。后来想起上海，最先想到的还是和你并肩走过的夜。"
+      "西昌的夜有一种很安静的亮。灯光沿着屋檐一层层铺开，古城的轮廓在天色里慢慢清晰，我们就在这样的光里停下来拍照。那些照片像把六月的晚风收进相册，翻开时还能想起楼阁、街巷和那天一起看见的暖色夜景。"
   },
   {
-    slug: "xiamen",
-    title: "海边写给夏天的信",
-    location: "厦门",
-    date: "2025.02",
-    cover: "/photos/xiamen/cover.jpg",
+    slug: "changsha",
+    title: "长沙夏天的甜梦",
+    location: "长沙",
+    date: "2024.07",
+    cover: changsaPhoto("DSC_6587"),
+    heroImage: changsaPhoto("DSC_6587"),
+    timelineImage: changsaTimelinePhoto,
+    transitionImage: changsaTransitionPhoto,
     photos: [
-      "/photos/xiamen/01.jpg",
-      "/photos/xiamen/02.jpg",
-      "/photos/xiamen/03.jpg",
-      "/photos/xiamen/04.jpg"
+      changsaPhoto("DSC_5756"),
+      "/photos/optimized/changsa/DSC_5896-3-1000.webp",
+      changsaPhoto("DSC_6524"),
+      changsaPhoto("DSC_6551"),
+      changsaPhoto("DSC_6575"),
+      changsaPhoto("DSC_6587"),
+      changsaPhoto("DSC_6733"),
+      changsaPhoto("DSC_6789"),
+      changsaPhoto("DSC_6842"),
+      changsaPhoto("DSC_7033"),
+      changsaPhoto("DSC_7254"),
+      changsaPhoto("DSC_7278"),
+      "/photos/optimized/changsa/weixin-20240718175559-1000.webp",
+      "/photos/optimized/changsa/weixin-20240718175934-1000.webp",
+      "/photos/optimized/changsa/weixin-20240718180110-1000.webp",
+      "/photos/optimized/changsa/wechat-20240725111731-1000.webp",
+      "/photos/optimized/changsa/wechat-20240725111742-1000.webp"
     ],
-    summary: "海风、日落、踩在沙滩上的影子，都刚刚好。",
+    summary: "把夏天、甜味和可爱的瞬间，都装进长沙的热风里。",
     story:
-      "我们在海边等一场日落，浪声一遍遍涌上来。很多话没有说完也没关系，因为坐在一起的那段时间，本身就像一句很温柔的答案。"
+      "长沙的夏天很热，也很亮。我们在街头、展馆和灯光里走走停停，手里的相机一张张记下那些可爱的表情、柔软的颜色和忽然靠近的瞬间。后来再翻到这一站，最先想起的不是赶路，而是那种被夏天包住的轻快心情。"
+  },
+  {
+    slug: "leshan",
+    title: "山水之间的乐山",
+    location: "乐山",
+    date: "2025.05",
+    cover: leshanPhoto("DSC_0996"),
+    heroImage: leshanPhoto("DSC_0996"),
+    timelineImage: leshanTimelinePhoto,
+    transitionImage: leshanTransitionPhoto,
+    photos: [
+      leshanPhoto("DSC_0182"),
+      leshanPhoto("DSC_0737"),
+      leshanPhoto("DSC_0742"),
+      leshanPhoto("DSC_0938"),
+      leshanPhoto("DSC_0979"),
+      leshanPhoto("DSC_0990"),
+      leshanPhoto("DSC_0993"),
+      leshanPhoto("DSC_0996")
+    ],
+    summary: "把青山、湖水和五月的风，留在乐山这一程。",
+    story:
+      "五月的乐山满眼都是清亮的绿色。我们沿着山水慢慢走，把路上的风景和彼此的身影一起收进相机。后来再翻到这些照片，仍能想起湖面的光、远处的山，还有那段并肩看风景的安静时光。"
   }
 ];

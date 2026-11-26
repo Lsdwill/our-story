@@ -15,28 +15,30 @@ import {
   MapPin,
   Sparkles
 } from "lucide-react";
-import { trips, type Trip } from "./data/trips";
+import { beihaiDiagonalPhotos, trips, type Trip } from "./data/trips";
 
 const routeFromHash = () => window.location.hash.replace(/^#/, "") || "/";
 const TRANSITION_DURATION_MS = 980;
 const MEDIA_PRELOAD_TIMEOUT_MS = 45000;
 const introBackgrounds = [
-  "/photos/intro-bg/beihai-01.jpg",
-  "/photos/intro-bg/beihai-02.jpg",
-  "/photos/intro-bg/beihai-03.jpg"
+  "/photos/optimized/intro-bg/beihai-01-1200.webp",
+  "/photos/optimized/intro-bg/beihai-02-1200.webp",
+  "/photos/optimized/intro-bg/beihai-03-1200.webp"
 ];
+const COUPLE_CUTOUT_SRC = "/photos/optimized/couple-cutout-900.webp";
+const CHONGQING_WALL_BG_SRC = "/photos/optimized/chongqing/photo-wall-bg.webp";
+const CHONGQING_TAPE_SRC = "/photos/optimized/chongqing/photo-wall-tape.webp";
 const DEFAULT_INTRO_ACTIVE = "cutout";
-const DIAGONAL_GALLERY_PHOTOS = {
-  bottomLeft: "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/IMG20231005065015.jpg",
-  topRight: "https://ink-app-cards.oss-ap-southeast-1.aliyuncs.com/img/北海/DSC_6402.JPG"
-};
+const DIAGONAL_GALLERY_PHOTOS = beihaiDiagonalPhotos;
 const diagonalGalleryPhotoSet = new Set(Object.values(DIAGONAL_GALLERY_PHOTOS));
 const isVideoSource = (src: string) => /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(src);
 const appMediaSources = Array.from(
   new Set(
     [
       ...introBackgrounds,
-      "/photos/couple-cutout.png",
+      COUPLE_CUTOUT_SRC,
+      CHONGQING_WALL_BG_SRC,
+      CHONGQING_TAPE_SRC,
       ...Object.values(DIAGONAL_GALLERY_PHOTOS),
       ...trips.flatMap((trip) => [
         trip.cover,
@@ -80,7 +82,17 @@ function preloadImageSource(src: string) {
     };
 
     const timeoutId = window.setTimeout(() => finish(false), MEDIA_PRELOAD_TIMEOUT_MS);
-    image.onload = () => finish(true);
+    image.onload = () => {
+      if (typeof image.decode !== "function") {
+        finish(true);
+        return;
+      }
+
+      image.decode().then(
+        () => finish(true),
+        () => finish(true)
+      );
+    };
     image.onerror = () => finish(false);
     image.decoding = "async";
     image.src = src;
@@ -270,7 +282,8 @@ function PhotoFrame({
       className={`photo-frame ${className}`}
       src={src}
       alt={alt}
-      loading={priority ? "eager" : "lazy"}
+      loading="eager"
+      decoding={priority ? "sync" : "async"}
       onError={() => setHasError(true)}
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
@@ -300,7 +313,7 @@ function CoupleCutout({
       className={`couple-cutout ${isActive ? "is-intro-active" : ""} ${
         isScrollEmphasized ? "is-scroll-emphasis" : ""
       }`}
-      src="/photos/couple-cutout.png"
+      src={COUPLE_CUTOUT_SRC}
       alt="我们一起旅行的合照"
       loading="eager"
       draggable={false}
@@ -330,7 +343,7 @@ function HomePage({
 }: {
   onTripNavigate: (event: MouseEvent<HTMLAnchorElement>, trip: Trip) => void;
 }) {
-  const featuredTrip = trips[0];
+  const featuredTrip = trips[trips.length - 1];
   const [activeIntroElement, setActiveIntroElement] = useState(DEFAULT_INTRO_ACTIVE);
   const [isCutoutScrollEmphasized, setIsCutoutScrollEmphasized] = useState(false);
   const lastScrollY = useRef(0);
@@ -438,7 +451,9 @@ function HomePage({
         <div className="timeline">
           {trips.map((trip, index) => (
             <a
-              className={`timeline-item ${index % 2 === 0 ? "timeline-left" : "timeline-right"}`}
+              className={`timeline-item timeline-item-${trip.slug} ${
+                index % 2 === 0 ? "timeline-left" : "timeline-right"
+              }`}
               href={`#/trip/${trip.slug}`}
               key={trip.slug}
               onClick={(event) => onTripNavigate(event, trip)}
@@ -510,6 +525,32 @@ function TripPage({ trip }: { trip: Trip }) {
       </div>
     );
   };
+  const renderTripGallery = () => {
+    if (trip.slug === "chongqing") {
+      return <ChongqingPhotoWall trip={trip} />;
+    }
+
+    return (
+      <>
+        {renderGalleryGrid(beforeDiagonalPhotos)}
+        {hasDiagonalGalleryPair ? (
+          <div className="diagonal-photo-pair" aria-label={`${trip.title}斜对角照片`}>
+            <PhotoFrame
+              src={DIAGONAL_GALLERY_PHOTOS.topRight}
+              alt={`${trip.title}照片 ${topRightIndex + 1}`}
+              className="diagonal-photo diagonal-photo-top-right"
+            />
+            <PhotoFrame
+              src={DIAGONAL_GALLERY_PHOTOS.bottomLeft}
+              alt={`${trip.title}照片 ${bottomLeftIndex + 1}`}
+              className="diagonal-photo diagonal-photo-bottom-left"
+            />
+          </div>
+        ) : null}
+        {renderGalleryGrid(afterDiagonalPhotos)}
+      </>
+    );
+  };
 
   return (
     <main>
@@ -544,24 +585,35 @@ function TripPage({ trip }: { trip: Trip }) {
           <p className="eyebrow">Photos</p>
           <h2 id="trip-gallery-title">这一站的照片</h2>
         </div>
-        {renderGalleryGrid(beforeDiagonalPhotos)}
-        {hasDiagonalGalleryPair ? (
-          <div className="diagonal-photo-pair" aria-label={`${trip.title}斜对角照片`}>
-            <PhotoFrame
-              src={DIAGONAL_GALLERY_PHOTOS.topRight}
-              alt={`${trip.title}照片 ${topRightIndex + 1}`}
-              className="diagonal-photo diagonal-photo-top-right"
-            />
-            <PhotoFrame
-              src={DIAGONAL_GALLERY_PHOTOS.bottomLeft}
-              alt={`${trip.title}照片 ${bottomLeftIndex + 1}`}
-              className="diagonal-photo diagonal-photo-bottom-left"
-            />
-          </div>
-        ) : null}
-        {renderGalleryGrid(afterDiagonalPhotos)}
+        {renderTripGallery()}
       </section>
     </main>
+  );
+}
+
+function ChongqingPhotoWall({ trip }: { trip: Trip }) {
+  const featurePhoto = trip.photos[5] ?? trip.cover;
+  const wallPhotos = trip.photos.filter((photo) => photo !== featurePhoto);
+  const rotations = [-1.8, 1.4, -1.1, 1.2, -1.5, 1.7, -0.9, 1.2, -1.6, 1, -1.2, 1.4, -1.3];
+
+  return (
+    <div className="chongqing-photo-wall" aria-label={`${trip.title}拍立得照片墙`}>
+      {wallPhotos.map((photo, index) => (
+        <figure
+          className={`polaroid-photo polaroid-photo-${index + 1}`}
+          key={photo}
+          style={{ "--polaroid-rotation": `${rotations[index % rotations.length]}deg` } as CSSProperties}
+        >
+          <img className="polaroid-tape-image" src={CHONGQING_TAPE_SRC} alt="" aria-hidden="true" />
+          <img src={photo} alt={`${trip.title}拍立得 ${index + 1}`} loading="eager" decoding="async" />
+        </figure>
+      ))}
+      <figure className="polaroid-photo polaroid-feature">
+        <img className="polaroid-tape-image polaroid-tape-image-left" src={CHONGQING_TAPE_SRC} alt="" aria-hidden="true" />
+        <img className="polaroid-tape-image polaroid-tape-image-right" src={CHONGQING_TAPE_SRC} alt="" aria-hidden="true" />
+        <img src={featurePhoto} alt={`${trip.title}主照片`} loading="eager" decoding="async" />
+      </figure>
+    </div>
   );
 }
 
